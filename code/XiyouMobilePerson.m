@@ -16,13 +16,13 @@
     }
 }
 - (void)setWeb:(int)web {
-    web = web;
+    self->web = web;
 }
 - (void)setAndroid:(NSString *)android {
-    android = [android copy];
+    self->android = [android copy];
 }
 - (void)setServer:(NSString *)server {
-    server = [server copy];
+    self->server = [server copy];
 }
 - (int)iOS {
     return iOS;
@@ -42,10 +42,10 @@
 - (instancetype)initWithInfo:(int)ios web:(int)web android:(NSString *)android server:(NSString *)server {
     self = [super init];
     if (self) {
-        iOS = ios;
-        web = web;
-        android = [android copy];
-        server = [server copy];
+        self.iOS = ios;
+        self.web = web;
+        self.android = [android copy];
+        self.server = [server copy];
     }
     return self;
 }

@@ -41,7 +41,7 @@ int main(int argc, const char * argv[]) {
         [model.xiyouMobileDictionary setObject:[[XiyouMobilePerson alloc] initWithName:@"吴桐"] forKey:@"iOS"];
         [model.xiyouMobileDictionary setObject:[[XiyouMobilePerson alloc] initWithName:@"乌萨奇"] forKey:@"Android"];
         [model.xiyouMobileDictionary setObject:[[XiyouMobilePerson alloc] initWithName:@"奶龙"] forKey:@"Server"];
-        NSLog(@"iOS: %@", [model.xiyouMobileDictionary[@"iOS"] iOS]);
+        NSLog(@"iOS: %@", [model.xiyouMobileDictionary[@"iOS"] name]);
     
         
         Person *newPerson = [[Person alloc] init];
