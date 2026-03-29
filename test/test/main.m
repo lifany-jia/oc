@@ -20,6 +20,8 @@ int main(int argc, const char * argv[]) {
         NSDictionary *dict = [person personToDic];
         NSLog(@"%@", dict);
         Model *model = [[Model alloc] init];
+        model.xiyouMobileArray = [NSMutableArray array];
+        model.xiyouMobileDictionary = [NSMutableDictionary dictionary];
         [model.xiyouMobileArray addObject:[[XiyouMobilePerson alloc] initWithInfo:4 web:5 android:@"hello" server:@"server"]];
         [model.xiyouMobileArray addObject:[[XiyouMobilePerson alloc] initWithInfo:6 web:45 android:@"person" server:@"xiyou"]];
         [model.xiyouMobileArray addObject:[[XiyouMobilePerson alloc] initWithInfo:35 web:3 android:@"model" server:@"mobile"]];
@@ -42,7 +44,28 @@ int main(int argc, const char * argv[]) {
         [model.xiyouMobileDictionary setObject:[[XiyouMobilePerson alloc] initWithName:@"乌萨奇"] forKey:@"Android"];
         [model.xiyouMobileDictionary setObject:[[XiyouMobilePerson alloc] initWithName:@"奶龙"] forKey:@"Server"];
         NSLog(@"iOS: %@", [model.xiyouMobileDictionary[@"iOS"] name]);
-    
+        
+        int cInt = 5;
+        float cFloat = 3.77f;
+        NSNumber *ocInt = @(cInt);
+        NSNumber *ocInt3 = @(cFloat);
+        NSNumber *ocInt1 = @(35);
+        NSNumber *ocInt2 = [NSNumber numberWithInt:45];
+        int backInt = [ocInt intValue];
+        float backFloat = [ocInt3 floatValue];
+        
+        NSString *ocString = @"hello ggg";
+        const char *cString = [ocString UTF8String];
+        NSString *backString = [NSString stringWithUTF8String:cString];
+        
+        CGPoint point = CGPointMake(10, 20);
+        NSValue *pointValue = [NSValue valueWithPoint:point];
+        typedef struct {
+            int id;
+            double score;
+        } MyStudent;
+        MyStudent stu = {101, 87.3};
+        NSValue *stuValue = [NSValue valueWithBytes:&stu objCType:@encode(MyStudent)];
         
         Person *newPerson = [[Person alloc] init];
         newPerson.name = @"李华";

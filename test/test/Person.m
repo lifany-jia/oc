@@ -29,4 +29,14 @@
 - (NSUInteger)hash {
     return self.name.hash;
 }
+- (BOOL)isEqual:(id)object {
+    if (object == self) {
+        return YES;
+    }
+    if (![object isKindOfClass:[Person class]]) {
+        return NO;
+    }
+    Person *temp = (Person *)object;
+    return [temp.name isEqualToString:self.name];
+}
 @end
